@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Edit — Blue Harmony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1b2434;
+    --ink-soft: #4a5468;
+    --ice: #e6edf3;
+    --ice-deep: #c9d7e3;
+    --mist: #f4f7fa;
+    --paper: #fbfbf8;
+    --blue: #8aa6c1;
+    --blue-deep: #5d7895;
+    --accent: #b9cddc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  /* ——————— NAV ——————— */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.8rem 3rem;
+    background: rgba(251, 251, 248, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .nav .mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .nav .meta {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .back-link {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: opacity 0.3s ease;
+  }
+  .back-link:hover { opacity: 0.55; }
+  .back-link svg { width: 16px; transition: transform 0.4s ease; }
+  .back-link:hover svg { transform: translateX(-5px); }
+
+  /* ——————— TITLE BLOCK ——————— */
+  .page-head {
+    padding: 12rem 3rem 4rem;
+    background: linear-gradient(180deg, var(--mist) 0%, var(--paper) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-head-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::before, .section-label::after {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--blue-deep);
+  }
+  .page-head h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 7vw, 6.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 1.6rem auto 1.4rem;
+    max-width: 16ch;
+  }
+  .page-head h1 em {
+    font-style: italic;
+    color: var(--blue-deep);
+  }
+  .page-head .sub {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 50ch;
+    margin: 0 auto;
+  }
+  /* decorative blob */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    z-index: 1;
+  }
+  .blob.b1 {
+    width: 380px; height: 380px;
+    background: var(--accent);
+    top: -120px; left: -80px;
+  }
+  .blob.b2 {
+    width: 320px; height: 320px;
+    background: var(--ice-deep);
+    bottom: -100px; right: -60px;
+  }
+
+  /* ——————— HERO IMAGE ——————— */
+  .lineup {
+    padding: 0 3rem 6rem;
+    background: var(--paper);
+  }
+  .lineup-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .lineup figure {
+    position: relative;
+    background: var(--mist);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -30px rgba(27, 36, 52, 0.18);
+    aspect-ratio: 1 / 1;
+    animation: reveal 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+  .lineup img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .lineup figcaption {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 1.8rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    background: rgba(251,251,248,0.88);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: scale(0.98) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* ——————— PRODUCT INDEX ——————— */
+  .products {
+    padding: 8rem 3rem 8rem;
+    background: var(--paper);
+  }
+  .products-head {
+    max-width: 1280px;
+    margin: 0 auto 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .products-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    margin-top: 1.4rem;
+  }
+  .products-head h2 em {
+    font-style: italic;
+    color: var(--blue-deep);
+  }
+  .products-head .note {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    max-width: 50ch;
+  }
+
+  .products-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--ice-deep);
+  }
+  .product {
+    padding: 2.4rem 1.6rem 2.6rem 0;
+    border-bottom: 1px solid var(--ice-deep);
+    position: relative;
+    transition: background 0.4s ease;
+  }
+  .product:not(:last-child) {
+    border-right: 1px solid var(--ice-deep);
+    padding-right: 1.6rem;
+  }
+  .product:not(:first-child) {
+    padding-left: 1.6rem;
+  }
+  .product:hover { background: var(--mist); }
+  .product .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--blue-deep);
+    font-size: 0.9rem;
+    margin-bottom: 1.6rem;
+  }
+  .product h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .product .kind {
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+    margin-bottom: 1.2rem;
+  }
+  .product p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 1.4rem;
+  }
+  .product .vol {
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+
+  /* ——————— PULL QUOTE ——————— */
+  .pull {
+    padding: 7rem 3rem 8rem;
+    background: var(--mist);
+    text-align: center;
+    border-block: 1px solid var(--ice-deep);
+  }
+  .pull blockquote {
+    max-width: 28ch;
+    margin: 0 auto;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .pull cite {
+    display: block;
+    margin-top: 2.4rem;
+    font-style: normal;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+  }
+
+  /* ——————— CTA RIBBON ——————— */
+  .ribbon {
+    background: var(--ink);
+    color: #fff;
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+  .ribbon h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+  .ribbon h3 em { font-style: italic; color: var(--accent); }
+  .home-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.3rem 2.6rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.74rem;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .home-cta:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+  .home-cta svg { width: 18px; transition: transform 0.4s; }
+  .home-cta:hover svg { transform: translateX(-6px); }
+
+  /* ——————— FOOTER ——————— */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.7);
+    padding: 4rem 3rem 2.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    padding-bottom: 2.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .footer-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.3rem;
+    color: #fff;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  .footer-bot {
+    max-width: 1280px;
+    margin: 2rem auto 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0.55;
+    font-size: 0.66rem;
+  }
+
+  /* ——————— RESPONSIVE ——————— */
+  @media (max-width: 1080px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .product:nth-child(odd) {
+      border-right: 1px solid var(--ice-deep);
+      padding-right: 1.6rem;
+    }
+    .product:nth-child(even) {
+      border-right: none;
+      padding-left: 1.6rem;
+    }
+  }
+  @media (max-width: 860px) {
+    .nav { padding: 1.2rem 1.5rem; }
+    .nav .meta { display: none; }
+    .page-head { padding: 9rem 1.5rem 3rem; }
+    .lineup { padding: 0 1.5rem 4rem; }
+    .products { padding: 5rem 1.5rem 5rem; }
+    .products-head { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product {
+      border-right: none !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .pull { padding: 5rem 1.5rem; }
+    .ribbon { padding: 4.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back
+  </a>
+  <div class="mark">Blue Harmony</div>
+  <div class="meta">The Edit · Vol. I</div>
+</nav>
+
+<section class="page-head">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="page-head-inner">
+    <div class="section-label">The Edit</div>
+    <h1>Five objects, <em>one</em> ritual.</h1>
+    <p class="sub">A complete study of the Blue Harmony collection — photographed on cold marble, arranged in the order of use. Each formula is a quiet step in a longer composition.</p>
+  </div>
+</section>
+
+<section class="lineup">
+  <div class="lineup-wrap">
+    <figure>
+      <img src="lineup.png" alt="The Blue Harmony lineup — cleanser, toner, essence spray, serum and cream arranged on a marble surface." />
+      <figcaption>The composition, in measured silence.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="products">
+  <div class="products-head">
+    <div>
+      <div class="section-label">No. 01 — 05</div>
+      <h2>Five gestures, in the <em>order</em> of use.</h2>
+    </div>
+    <p class="note">From the morning cleanse to the final seal at night, each Blue Harmony piece is calibrated to be used in sequence. Below — a small index of the collection, with notes on what each object holds, and the moment it is meant for.</p>
+  </div>
+
+  <div class="products-grid">
+    <article class="product">
+      <div class="num">No. 01</div>
+      <h4>Blue BB Harmony</h4>
+      <div class="kind">Kitty Cleanser</div>
+      <p>A soft, foaming cleanse drawn from blue marine extract. Lifts the night away without disturbing the moisture barrier — leaving skin quiet and prepared.</p>
+      <div class="vol">150 ml · 5.15 fl oz</div>
+    </article>
+    <article class="product">
+      <div class="num">No. 02</div>
+      <h4>Blue Harmony</h4>
+      <div class="kind">Toner</div>
+      <p>A weightless watery toner that restores pH and prepares the skin to receive. Glacial mineral water, blue scutum, a whisper of hyaluronic.</p>
+      <div class="vol">300 ml · 10.11 fl oz</div>
+    </article>
+    <article class="product">
+      <div class="num">No. 03</div>
+      <h4>Blue BB Harmony</h4>
+      <div class="kind">Essence Spray</div>
+      <p>A fine mist of blue rhodiola essence — a mid-day pause, or the bridge between toner and serum. Sealed in frosted glass, designed to live on the desk.</p>
+      <div class="vol">100 ml · 3.38 fl oz</div>
+    </article>
+    <article class="product">
+      <div class="num">No. 04</div>
+      <h4>Blue BB Harmony</h4>
+      <div class="kind">Serum</div>
+      <p>The treatment chapter. A concentrated serum of marine peptides and blue xanthium — directed at clarity, even tone, and the slow architecture of resilient skin.</p>
+      <div class="vol">50 ml · 1.69 fl oz</div>
+    </article>
+    <article class="product">
+      <div class="num">No. 05</div>
+      <h4>Blue Harmony</h4>
+      <div class="kind">Mineral Cream</div>
+      <p>The closing gesture. A cool, gel-like cream that seals the ritual — locking in hydration with a soft mineral veil. The last thing the skin meets before night.</p>
+      <div class="vol">50 ml · 1.69 fl oz</div>
+    </article>
+  </div>
+</section>
+
+<section class="pull">
+  <blockquote>
+    “The shelf, when arranged with care, becomes a quiet kind of altar.”
+    <cite>— A note on ritual</cite>
+  </blockquote>
+</section>
+
+<section class="ribbon">
+  <h3>Return to the <em>opening chapter</em>.</h3>
+  <a href="index.html" class="home-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <span>Back to home</span>
+  </a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-mark">Blue Harmony</div>
+    <div>Composed in measured restraint</div>
+    <div>Seoul · Kyoto · Paris</div>
+  </div>
+  <div class="footer-bot">
+    <span>© MMXXVI Blue Harmony Maison</span>
+    <span>A study in clarity, vol. i</span>
+  </div>
+</footer>
+
+</body>
+</html>
